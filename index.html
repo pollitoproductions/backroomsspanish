@@ -720,6 +720,13 @@
                 </div>
                 <span class="menu-arrow">&rsaquo;</span>
             </div>
+            <div class="menu-item" id="menu-fullscreen" role="button" tabindex="0">
+                <div class="menu-item-label">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                    <span>Full screen / Pantalla completa</span>
+                </div>
+                <span class="menu-arrow">&rsaquo;</span>
+            </div>
         </div>
     </div>
 
@@ -5594,6 +5601,7 @@ function toggleFull(){
   }catch(e){}
 }
 document.getElementById("btnFull").addEventListener("click",function(){ toggleFull(); });
+wireBtn('menu-fullscreen', toggleFull);
 wireBtn('btn-menu', openMenu);
 wireBtn('close-menu', closeMenu);
 wireBtn('save-game', saveGame);
