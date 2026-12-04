@@ -448,7 +448,6 @@
 .hud-btn:active { background:rgba(110,100,30,0.85); }
 .hud-btn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
 #btn-menu { top:12px; right:12px; display:none; z-index:30; }
-#btnFull { top:12px; right:74px; display:none; z-index:30; font-size:22px; }
 .panel { font-family:monospace; color:#fff; }
 </style>
 </head>
@@ -478,7 +477,6 @@
         <span>MENU</span>
     </button>
 
-    <button class="hud-btn" id="btnFull" type="button" title="Full screen">⛶</button>
 
         <!-- SPRINT BUTTON WITH RING -->
     <div id="sprint-btn">
@@ -3737,7 +3735,7 @@ function startGame(){
     sprayBtn.style.display='flex';
     sprintBtn.style.display='flex';
     autowalkBtn.style.display='flex';
-    topHud.style.display='flex'; menuBtn.style.display='flex'; fullBtn.style.display='flex';
+    topHud.style.display='flex'; menuBtn.style.display='flex';
     initAudio(); if(audioCtx.state==='suspended') audioCtx.resume();
     gameStarted=true; lastTF=performance.now(); prevTime=performance.now();
     health=STAT_MAX; stamina=STAT_MAX; updateStatusBars(); updateWordCounter();
@@ -3771,7 +3769,7 @@ document.getElementById('revive-yes').addEventListener('click', e=>{
     sprayBtn.style.display = 'flex';
     sprintBtn.style.display = 'flex';
     autowalkBtn.style.display = 'flex';
-    menuBtn.style.display = 'flex'; fullBtn.style.display = 'flex';
+    menuBtn.style.display = 'flex';
     isSprinting = false; sprintBtn.classList.remove('active-sprint');
     isAutoWalking = false; autowalkBtn.classList.remove('active-autowalk');
     const now = performance.now();
@@ -3795,7 +3793,7 @@ function showWinScreen(){
     sprayBtn.style.display = 'none';
     sprintBtn.style.display = 'none';
     autowalkBtn.style.display = 'none';
-    menuBtn.style.display = 'none'; fullBtn.style.display = 'none';
+    menuBtn.style.display = 'none';
     stopAction();
     if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
 }
@@ -3811,7 +3809,7 @@ function showDeathScreen(title, lore){
     document.getElementById('death-lore').innerHTML = lore + '<br><br>Tu glosario te necesita. Despierta.<br><span style="color:#88cc88;">Your glossary needs you. Wake up.</span>';
     sprintBtn.style.display = 'none';
     autowalkBtn.style.display = 'none';
-    menuBtn.style.display = 'none'; fullBtn.style.display = 'none';
+    menuBtn.style.display = 'none';
     reviveScreen.style.display = 'flex';
 }
 
@@ -5385,7 +5383,6 @@ window.addEventListener('resize', () => {
 const overlay   = document.getElementById('overlay');
 const panels    = document.querySelectorAll('.panel');
 const menuBtn   = document.getElementById('btn-menu');
-const fullBtn   = document.getElementById('btnFull');
 const wordCounterEl = document.getElementById('word-counter');
 const cardZoomEl = document.getElementById('card-zoom');
 const SAVE_KEY = 'backroomsGlosarioSave_v1';
@@ -5600,7 +5597,6 @@ function toggleFull(){
     }
   }catch(e){}
 }
-document.getElementById("btnFull").addEventListener("click",function(){ toggleFull(); });
 wireBtn('menu-fullscreen', toggleFull);
 wireBtn('btn-menu', openMenu);
 wireBtn('close-menu', closeMenu);
