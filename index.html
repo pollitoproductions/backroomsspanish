@@ -3714,7 +3714,7 @@ document.getElementById('btn-continue').addEventListener('click', e => { e.stopP
 document.getElementById('btn-howtoplay').addEventListener('click', e => { e.stopPropagation(); showPage(3); });
 document.getElementById('btn-settings').addEventListener('click', e => { e.stopPropagation(); showPage(5); });
 
-function startNoclip(continueSaved) {
+function startNoclip(continueSaved) { try{if(window.PollitoApp&&PollitoApp.showInterstitial)PollitoApp.showInterstitial();}catch(e){}
     const saved = continueSaved ? readSave() : null;
     worldSeed = saved ? saved.seed : ((Math.random() * 4294967296) >>> 0);
     document.getElementById('start-screen').style.display = 'none';
@@ -5680,5 +5680,5 @@ addLog('Noclipped into the Backrooms. Find the lost pages of your glosario.');
 
 animate();
 </script>
-<script>window.addEventListener('load',function(){setTimeout(function(){try{if(window.PollitoApp&&PollitoApp.showInterstitial)PollitoApp.showInterstitial();}catch(e){}},1500);});</script></body>
+</body>
 </html>
