@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Backrooms: El Glosario Perdido</title>
     <meta name="description" content="Noclip into the Backrooms and collect every lost page of your Spanish glossary.">
     <style>
@@ -129,7 +129,7 @@
 
         /* TOP HUD ARRANGEMENT */
         #top-hud {
-            position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+            position: absolute; top: calc(20px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
             display: flex; flex-direction: row; justify-content: center; align-items: center;
             gap: 25px; z-index: 30; pointer-events: none; width: calc(100% - 150px); max-width: 1000px;
             white-space: nowrap;
@@ -173,7 +173,7 @@
         }
         
         @media (max-width: 850px) and (orientation: landscape) {
-            #top-hud { gap: 15px; top: 10px; width: calc(100% - 150px); }
+            #top-hud { gap: 15px; top: calc(10px + env(safe-area-inset-top, 0px)); width: calc(100% - 150px); }
             .hud-text-group, .hud-bar-group { gap: 10px; }
             .status-bar-bg { width: 85px; }
             #timer { font-size: 18px; }
@@ -182,7 +182,7 @@
         }
 
         @media (max-width: 760px) and (orientation: portrait) {
-            #top-hud { flex-direction: column; gap: 6px; top: 10px; width: calc(100% - 150px); }
+            #top-hud { flex-direction: column; gap: 6px; top: calc(10px + env(safe-area-inset-top, 0px)); width: calc(100% - 150px); }
             .hud-text-group { flex-wrap: wrap; white-space: normal; gap: 2px 12px !important; }
             #timer, #spray-counter, #word-counter { font-size: 13px; }
             .hud-text-group, .hud-bar-group { gap: 15px; }
@@ -447,7 +447,7 @@
 .hud-btn { position:absolute; pointer-events:all; width:50px; height:50px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); background:rgba(10,10,0,0.65); color:rgba(255,255,255,0.85); font-size:0.58rem; letter-spacing:0.06em; font-weight:600; font-family:monospace; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .hud-btn:active { background:rgba(110,100,30,0.85); }
 .hud-btn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
-#btn-menu { top:12px; right:12px; display:none; z-index:30; }
+#btn-menu { top:calc(12px + env(safe-area-inset-top, 0px)); right:12px; display:none; z-index:30; }
 .panel { font-family:monospace; color:#fff; }
 </style>
 </head>
