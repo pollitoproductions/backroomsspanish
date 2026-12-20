@@ -450,6 +450,20 @@
 #btn-menu { top:calc(12px + env(safe-area-inset-top, 0px)); right:12px; display:none; z-index:30; }
 .panel { font-family:monospace; color:#fff; }
 </style>
+<!-- Google H5 Games Ads (public/web build only; class build has no ads) -->
+<script async data-ad-frequency-hint="120s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7858482153655813" crossorigin="anonymous"></script>
+<script>
+window.adsbygoogle = window.adsbygoogle || [];
+var adBreak = adConfig = function(o) { adsbygoogle.push(o); };
+adConfig({ preloadAdBreaks: 'on', sound: 'on' });
+/* Web interstitial: no-op inside the Android app (native AdMob fires there instead, never both). */
+window.pollitoH5Interstitial = function(name, type, beforeAd, afterAd) {
+  try {
+    if (window.PollitoApp) return;
+    adBreak({ type: type || 'start', name: name, beforeAd: beforeAd || function(){}, afterAd: afterAd || function(){}, adBreakDone: function(){} });
+  } catch (e) {}
+};
+</script>
 </head>
 <body>
 <canvas id="game-canvas"></canvas>
@@ -3714,7 +3728,7 @@ document.getElementById('btn-continue').addEventListener('click', e => { e.stopP
 document.getElementById('btn-howtoplay').addEventListener('click', e => { e.stopPropagation(); showPage(3); });
 document.getElementById('btn-settings').addEventListener('click', e => { e.stopPropagation(); showPage(5); });
 
-function startNoclip(continueSaved) { try{if(window.PollitoApp&&PollitoApp.showInterstitial)PollitoApp.showInterstitial();}catch(e){}
+function startNoclip(continueSaved) { try{if(window.PollitoApp&&PollitoApp.showInterstitial)PollitoApp.showInterstitial();else if(window.pollitoH5Interstitial)pollitoH5Interstitial('glosario_noclip_start','start');}catch(e){}
     const saved = continueSaved ? readSave() : null;
     worldSeed = saved ? saved.seed : ((Math.random() * 4294967296) >>> 0);
     document.getElementById('start-screen').style.display = 'none';
